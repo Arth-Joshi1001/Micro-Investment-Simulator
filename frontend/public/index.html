@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3B82F6" />
+  <meta name="description" content="Practice cross-border micro-investing with real-time stock simulation, multi-currency support, and comprehensive portfolio analytics. Learn investment strategies risk-free." />
+  <meta name="keywords" content="micro investment, stock simulator, portfolio management, forex trading, investment learning, financial education" />
+  <meta name="author" content="Micro Investment Simulator" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="%PUBLIC_URL%" />
+  <meta property="og:title" content="Micro Investment Simulator - Learn Investing Risk-Free" />
+  <meta property="og:description" content="Practice cross-border micro-investing with real-time stock simulation, multi-currency support, and comprehensive portfolio analytics." />
+  <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="%PUBLIC_URL%" />
+  <meta property="twitter:title" content="Micro Investment Simulator - Learn Investing Risk-Free" />
+  <meta property="twitter:description" content="Practice cross-border micro-investing with real-time stock simulation, multi-currency support, and comprehensive portfolio analytics." />
+  <meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+  
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  
+  <!-- Manifest -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  
+  <!-- Preconnect to external domains for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <title>Micro Investment Simulator - Learn Investing Risk-Free</title>
+  
+  <style>
+    /* Loading spinner styles */
+    .loading-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    
+    .loading-logo {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .loading-logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #3B82F6;
+    }
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      color: white;
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Hide loading screen when React app loads */
+    .app-loaded .loading-container {
+      display: none;
+    }
+    
+    /* Global styles */
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #f8fafc;
+    }
+    
+    code {
+      font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+        monospace;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div class="loading-container" id="loading-screen">
+    <div class="loading-logo">
+      <div class="loading-logo-text">MI</div>
+    </div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading Micro Investment Simulator...</div>
+  </div>
+  
+  <!-- React app root -->
+  <noscript>
+    <div style="text-align: center; padding: 50px; font-family: 'Inter', sans-serif;">
+      <h1 style="color: #3B82F6; margin-bottom: 20px;">JavaScript Required</h1>
+      <p style="color: #6B7280; font-size: 16px; line-height: 1.6;">
+        Micro Investment Simulator requires JavaScript to function properly.<br>
+        Please enable JavaScript in your browser settings and refresh the page.
+      </p>
+    </div>
+  </noscript>
+  
+  <div id="root"></div>
+  
+  <script>
+    // Hide loading screen when React app loads
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.body.classList.add('app-loaded');
+      }, 1000); // Show loading for at least 1 second
+    });
+    
+    // Service worker registration (if available)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
+          .then(function(registration) {
+            console.log('SW registered: ', registration);
+          })
+          .catch(function(registrationError) {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
